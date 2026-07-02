@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>产品简介 - ETA</title>
+  <meta name="description" content="ETA 产品简介：从黑盒推荐走向可解释运动处方。" />
+  <meta name="theme-color" content="#fffaf1" />
+  <link rel="icon" href="assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="assets/app-icon.png" />
+  <style>
+    :root {
+      --ink: #10284f;
+      --ink-soft: #1d447d;
+      --blue: #247cff;
+      --blue-bright: #42a5ff;
+      --blue-soft: #e5f0ff;
+      --sky: #eef8ff;
+      --paper: #fffaf1;
+      --sand: #fbf6eb;
+      --coral: #ef8d76;
+      --coral-soft: #ffe2da;
+      --orange: #f4a83c;
+      --orange-soft: #ffe8bd;
+      --green: #47bd84;
+      --mint: #eafaf2;
+      --muted: #6d7f99;
+      --line: rgba(16, 40, 79, 0.12);
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.9);
+      --shadow: 0 24px 70px rgba(20, 43, 82, 0.14);
+      --shadow-soft: 0 14px 40px rgba(20, 43, 82, 0.08);
+      --radius-lg: 30px;
+      --radius-md: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar { display: none; }
+
+    body {
+      overflow-x: hidden;
+      scrollbar-width: none;
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 11% 10%, rgba(36, 124, 255, 0.16), transparent 26%),
+        radial-gradient(circle at 88% 12%, rgba(255, 216, 206, 0.66), transparent 27%),
+        radial-gradient(circle at 54% 92%, rgba(71, 189, 132, 0.12), transparent 26%),
+        linear-gradient(180deg, #fffaf1 0%, #f5fbff 52%, #fffaf1 100%);
+      font-family:
+        ui-rounded,
+        "PingFang SC",
+        "Hiragino Sans GB",
+        "Microsoft YaHei",
+        system-ui,
+        sans-serif;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(16, 40, 79, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 40, 79, 0.018) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: radial-gradient(circle at 50% 18%, rgba(0,0,0,.75) 0%, transparent 66%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .shell {
+      width: min(1160px, calc(100vw - 36px));
+      margin: 0 auto;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(20px) saturate(1.25);
+      -webkit-backdrop-filter: blur(20px) saturate(1.25);
+      background: rgba(255, 250, 241, 0.76);
+      border-bottom: 1px solid rgba(16, 40, 79, 0.08);
+    }
+
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 950;
+      letter-spacing: 0.06em;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(36, 124, 255, 0.22);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nav-links a {
+      padding: 9px 14px;
+      border-radius: 999px;
+      transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+      background: rgba(229, 240, 255, 0.72);
+      transform: translateY(-1px);
+    }
+
+    .brand:focus-visible,
+    .nav-links a:focus-visible,
+    .button:focus-visible {
+      outline: 3px solid rgba(36, 124, 255, 0.28);
+      outline-offset: 4px;
+    }
+
+    .site-nav a.active {
+      color: var(--blue);
+      background: rgba(229, 240, 255, 0.9);
+      box-shadow:
+        inset 0 0 0 1px rgba(36, 124, 255, 0.14),
+        0 10px 26px rgba(36, 124, 255, 0.10);
+    }
+
+    .page-main {
+      min-height: calc(100vh - 72px);
+      animation: pageEnter 680ms cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    .intro-section {
+      min-height: calc(100vh - 72px);
+      padding: clamp(20px, 3vw, 36px) 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .intro-section::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: min(940px, 86vw);
+      height: min(620px, 70vh);
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 24% 38%, rgba(36,124,255,.16), transparent 36%),
+        radial-gradient(circle at 74% 46%, rgba(239,141,118,.16), transparent 34%),
+        radial-gradient(circle at 50% 78%, rgba(71,189,132,.10), transparent 30%);
+      filter: blur(24px);
+      opacity: .92;
+    }
+
+    .intro-head {
+      text-align: center;
+      margin: 0 auto 12px;
+      max-width: 840px;
+    }
+
+    .intro-title {
+      margin: 8px 0 4px;
+      font-size: clamp(22px, 3.2vw, 36px);
+      line-height: 1.08;
+      letter-spacing: -0.05em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .intro-title::after {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 3px;
+      margin: 8px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--green), var(--coral));
+      box-shadow: 0 6px 12px rgba(36, 124, 255, 0.12);
+    }
+
+    .intro-subtitle {
+      margin: 0 auto;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: clamp(12px, 1.1vw, 14px);
+      line-height: 1.55;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .intro-layout {
+      position: relative;
+      display: block;
+    }
+
+    .mlp-card {
+      padding: clamp(16px, 2.1vw, 24px);
+    }
+
+    .mlp-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .mlp-head h3 {
+      margin: 0;
+      font-size: clamp(17px, 1.8vw, 22px);
+      letter-spacing: -0.04em;
+    }
+
+    .mlp-head .hint {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      font-weight: 850;
+      text-align: right;
+    }
+
+    .mlp-network {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(245px, .95fr) minmax(310px, 1.18fr) minmax(245px, .95fr);
+      gap: clamp(26px, 4vw, 48px);
+      align-items: center;
+      min-height: 332px;
+      padding: 6px 8px 4px;
+    }
+
+    .mlp-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: visible;
+    }
+
+    .mlp-lines path {
+      fill: none;
+      stroke: url(#mlpGradient);
+      stroke-width: 2.05;
+      stroke-linecap: round;
+      opacity: .24;
+      filter: drop-shadow(0 7px 12px rgba(36,124,255,.16));
+    }
+
+    .mlp-lines path.strong {
+      stroke-width: 2.6;
+      opacity: .48;
+    }
+
+    .mlp-layer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mlp-node {
+      position: relative;
+      overflow: visible;
+      padding: 12px 14px;
+      border-radius: 17px;
+      background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,255,255,.74));
+      border: 1px solid rgba(16, 40, 79, 0.08);
+      box-shadow: 0 10px 24px rgba(20, 43, 82, 0.06);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+    }
+
+    .input-layer .mlp-node {
+      background: linear-gradient(180deg, rgba(246,250,255,.98), rgba(255,255,255,.78));
+    }
+
+    .hidden-layer .mlp-node {
+      background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,255,255,.80));
+      box-shadow: 0 12px 30px rgba(20, 43, 82, 0.075);
+    }
+
+    .output-layer .mlp-node {
+      background: linear-gradient(180deg, rgba(247,255,250,.98), rgba(255,255,255,.78));
+    }
+
+    .mlp-node:hover {
+      transform: translateY(-4px);
+      border-color: rgba(36, 124, 255, 0.20);
+      box-shadow: 0 20px 48px rgba(20, 43, 82, 0.13);
+    }
+
+    .node-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .node-icon {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(229,240,255,.98), rgba(255,255,255,.82));
+      border: 1px solid rgba(36, 124, 255, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 18px rgba(36, 124, 255, 0.10);
+    }
+
+    .node-icon img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .mlp-node h4,
+    .mlp-node h3 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .mlp-node p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.55;
+      font-weight: 680;
+    }
+
+    .hidden-layer {
+      align-self: stretch;
+      align-content: center;
+      gap: 10px;
+    }
+
+    .hidden-layer .mlp-node {
+      padding: 11px 13px;
+      border-radius: 16px;
+    }
+
+    .node-anchor {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff, #eaf3ff 45%, #8fc3ff);
+      border: 2px solid rgba(36, 124, 255, 0.82);
+      box-shadow:
+        0 0 0 5px rgba(36,124,255,.10),
+        0 7px 16px rgba(36,124,255,.22);
+      transform: translateY(-50%);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .anchor-left { left: -6px; }
+    .anchor-right { right: -6px; }
+
+    .mlp-node:hover .node-anchor {
+      transform: translateY(-50%) scale(1.15);
+      box-shadow:
+        0 0 0 7px rgba(36,124,255,.13),
+        0 9px 22px rgba(36,124,255,.30);
+    }
+
+    .tag-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      background: rgba(229, 240, 255, 0.86);
+      border: 1px solid rgba(36, 124, 255, 0.10);
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: rise 720ms ease forwards;
+    }
+
+    .delay-1 { animation-delay: 100ms; }
+    .delay-2 { animation-delay: 200ms; }
+    .delay-3 { animation-delay: 300ms; }
+
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background: linear-gradient(135deg, rgba(229, 240, 255, 0.75), rgba(255, 226, 218, 0.48));
+      animation: pageCurtain 500ms cubic-bezier(.2,.7,.2,1) forwards;
+    }
+
+    .is-leaving .page-main { animation: pageLeave 260ms ease both; }
+
+    @keyframes pageCurtain {
+      0% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+      100% { opacity: 0; transform: scaleY(0.94); transform-origin: top; }
+    }
+
+    @keyframes pageEnter {
+      0% { opacity: 0; transform: translateY(16px) scale(.988); filter: blur(7px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    @keyframes pageLeave {
+      0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      100% { opacity: 0; transform: translateY(-10px) scale(.992); filter: blur(5px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      body::before,
+      .page-main,
+      .is-leaving .page-main,
+      .reveal { animation: none !important; }
+      .nav-links a,
+      .mlp-node,
+      .node-anchor { transition: none !important; }
+    }
+
+    @media (max-width: 980px) {
+      .intro-section { justify-content: flex-start; padding: 24px 0; }
+      .intro-layout { grid-template-columns: 1fr; }
+      .mlp-network { grid-template-columns: 1fr; gap: 16px; min-height: auto; }
+      .mlp-lines { display: none; }
+      .mlp-layer { grid-template-columns: 1fr; }
+      .node-anchor { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 28px, 1180px); }
+
+      .nav-inner {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 12px 0 10px;
+        gap: 10px;
+      }
+
+      .brand img { width: 36px; height: 36px; border-radius: 12px; }
+
+      .nav-links {
+        display: flex;
+        width: 100%;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+
+      .nav-links::-webkit-scrollbar { display: none; }
+
+      .nav-links a {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .intro-section {
+        min-height: calc(100vh - 104px);
+        padding: 20px 0 24px;
+      }
+
+      .intro-head { margin-bottom: 24px; }
+      .intro-title { letter-spacing: -0.045em; }
+      .mlp-head { align-items: flex-start; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+      .mlp-head .hint { text-align: left; }
+      .mlp-card { border-radius: 22px; padding: 18px; }
+      .mlp-node { border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="index.html" aria-label="ETA home">
+        <img src="assets/app-icon.png" alt="ETA app icon" />
+        <span>ETA</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="index.html">首页</a>
+        <a class="active" href="intro.html" aria-current="page">产品简介</a>
+        <a href="demo.html">产品演示</a>
+        <a href="agents.html">智能体团队</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="shell intro-section">
+      <div class="intro-head reveal">
+
+        <h1 class="intro-title">设计理念</h1>
+        <p class="intro-subtitle">
+          致力于从“黑盒推荐”走向科学、可解释运动处方
+        </p>
+      </div>
+
+      <div class="intro-layout reveal delay-1">
+        <div class="mlp-card">
+          <div class="mlp-head">
+          </div>
+
+          <div class="mlp-network" aria-label="ETA MLP-style prescription generation diagram">
+            <svg class="mlp-lines" aria-hidden="true">
+              <defs>
+                <linearGradient id="mlpGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#247cff" />
+                  <stop offset="52%" stop-color="#42a5ff" />
+                  <stop offset="100%" stop-color="#47bd84" />
+                </linearGradient>
+              </defs>
+              <g class="line-paths"></g>
+            </svg>
+
+            <div class="mlp-layer input-layer">
+              <article class="mlp-node" data-node="input-user">
+                <span class="node-anchor anchor-right" aria-hidden="true"></span>
+                <div class="node-top">
+                  <h3>用户画像</h3>
+                </div>
+                <p>把身高、体重、年龄、性别、训练基础与目标转成可用于决策的结构化状态。</p>
+              </article>
+
+              <article class="mlp-node" data-node="input-body">
+                <span class="node-anchor anchor-right" aria-hidden="true"></span>
+                <div class="node-top">
+                  <h3>身体状态</h3>
+                </div>
+                <p>根据身体属性、运动频率、状态与目标形成用户画像，再匹配训练策略。</p>
+                <div class="tag-row">
+                  <span class="tag">BMI / 身体状态</span>
+                  <span class="tag">训练基础</span>
+                </div>
+              </article>
+
+              <article class="mlp-node" data-node="input-feedback">
+                <span class="node-anchor anchor-right" aria-hidden="true"></span>
+                <div class="node-top">
+                  <h3>训练反馈</h3>
+                </div>
+                <p>训练后的体重、BMI、疲劳、完成度与不适反馈会进入下一轮状态更新。</p>
+                <div class="tag-row">
+                  <span class="tag">完成度</span>
+                  <span class="tag">疲劳评分</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="mlp-layer hidden-layer">
+              <article class="mlp-node" data-node="hidden-profile">
+                <span class="node-anchor anchor-left" aria-hidden="true"></span>
+                <span class="node-anchor anchor-right" aria-hidden="true"></span>
+                <div class="node-top">
+                  <h4>画像理解</h4>
+                </div>
+                <p>先理解人，而不是直接抛出训练计划。</p>
+              </article>
+
+              <article class="mlp-node" data-node="hidden-kg">
+                <span class="node-anchor anchor-left" aria-hidden="true"></span>
+                <span class="node-anchor anchor-right" aria-hidden="true"></span>
+                <div class="node-top">
+                  <h4>知识图谱匹配</h4>
+                </div>
+                <p>匹配目标、策略、运动项目、强度与频率。</p>
+              </article>
+
+              <article class="mlp-node" data-node="hidden-agent">
+                <span class="node-anchor anchor-left" aria-hidden="true"></span>
+                <span class="node-anchor anchor-right" aria-hidden="true"></span>
+                <div class="node-top">
+                  <h4>Agent 解释与陪伴</h4>
+                </div>
+                <p>用群聊式健身团队进行解释、鼓励和提醒。</p>
+              </article>
+
+              <article class="mlp-node" data-node="hidden-dynamic">
+                <span class="node-anchor anchor-left" aria-hidden="true"></span>
+                <span class="node-anchor anchor-right" aria-hidden="true"></span>
+                <div class="node-top">
+                  <h4>动态调整</h4>
+                </div>
+                <p>根据反馈形成下一轮决策，让计划持续优化。</p>
+              </article>
+            </div>
+
+            <div class="mlp-layer output-layer">
+              <article class="mlp-node" data-node="output-plan">
+                <span class="node-anchor anchor-left" aria-hidden="true"></span>
+                <div class="node-top">
+                  <h4>个性化计划</h4>
+                </div>
+                <p>展示目标、训练计划、完成状况、身体状态、热量缺口与运动记录。</p>
+              </article>
+
+              <article class="mlp-node" data-node="output-coach">
+                <span class="node-anchor anchor-left" aria-hidden="true"></span>
+                <div class="node-top">
+                  <h4>AI 式陪伴</h4>
+                </div>
+                <p>让用户知道今天该怎么动，并理解为什么这样安排。</p>
+              </article>
+
+              <article class="mlp-node" data-node="output-explain">
+                <span class="node-anchor anchor-left" aria-hidden="true"></span>
+                <div class="node-top">
+                  <h4>科学解释</h4>
+                </div>
+                <p>拒绝黑盒训练推荐，给出可追溯、可解释的运动处方建议。</p>
+              </article>
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const inputNodes = ["input-user", "input-body", "input-feedback"];
+    const hiddenNodes = ["hidden-profile", "hidden-kg", "hidden-agent", "hidden-dynamic"];
+    const outputNodes = ["output-plan", "output-coach", "output-explain"];
+
+    const highlightedConnections = new Set([
+      "input-user->hidden-profile",
+      "input-body->hidden-kg",
+      "input-feedback->hidden-dynamic",
+      "hidden-kg->output-plan",
+      "hidden-agent->output-coach",
+      "hidden-dynamic->output-explain"
+    ]);
+
+    const lineConnections = [
+      ...inputNodes.flatMap((from) =>
+        hiddenNodes.map((to) => [
+          from,
+          to,
+          highlightedConnections.has(`${from}->${to}`) ? "strong" : ""
+        ])
+      ),
+      ...hiddenNodes.flatMap((from) =>
+        outputNodes.map((to) => [
+          from,
+          to,
+          highlightedConnections.has(`${from}->${to}`) ? "strong" : ""
+        ])
+      )
+    ];
+
+    function getAnchorPoint(nodeName, side, svgRect) {
+      const node = document.querySelector(`[data-node="${nodeName}"]`);
+      if (!node) return null;
+      const anchor = node.querySelector(side === "left" ? ".anchor-left" : ".anchor-right");
+      const rect = (anchor || node).getBoundingClientRect();
+      return {
+        x: rect.left + rect.width / 2 - svgRect.left,
+        y: rect.top + rect.height / 2 - svgRect.top
+      };
+    }
+
+    function drawMlpLines() {
+      const svg = document.querySelector(".mlp-lines");
+      const pathLayer = document.querySelector(".line-paths");
+      const network = document.querySelector(".mlp-network");
+      if (!svg || !pathLayer || !network) return;
+
+      pathLayer.innerHTML = "";
+
+      if (window.innerWidth <= 980) return;
+
+      const networkRect = network.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${networkRect.width} ${networkRect.height}`);
+      const svgRect = svg.getBoundingClientRect();
+
+      lineConnections.forEach(([from, to, strength], index) => {
+        const start = getAnchorPoint(from, "right", svgRect);
+        const end = getAnchorPoint(to, "left", svgRect);
+        if (!start || !end) return;
+
+        const d = `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} L ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("id", `mlp-path-${index}`);
+        path.setAttribute("d", d);
+        if (strength) path.setAttribute("class", strength);
+        pathLayer.appendChild(path);
+      });
+    }
+
+    window.addEventListener("load", () => {
+      drawMlpLines();
+      window.setTimeout(drawMlpLines, 260);
+    });
+
+    window.addEventListener("resize", () => {
+      window.requestAnimationFrame(drawMlpLines);
+    });
+
+    document.fonts && document.fonts.ready.then(drawMlpLines);
+
+    document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const url = new URL(link.href, window.location.href);
+        if (url.href === window.location.href) return;
+        event.preventDefault();
+        document.body.classList.add('is-leaving');
+        window.setTimeout(() => { window.location.href = link.href; }, 220);
+      });
+    });
+  </script>
+</body>
+</html>
